@@ -1,70 +1,60 @@
-# Extractor de Facturas
-Extractor de Facturas es una aplicación de escritorio que permite extraer datos y tablas de facturas en formato PDF. La aplicación permite definir áreas de extracción, generar plantillas en formato JSON y, a partir de estas, procesar uno o varios archivos PDF para exportar los resultados a Excel.
+<img src="assets/banner.webp" width="100%" alt="Banner de Invoice extractor"/>
 
-## Características
-Interfaz gráfica sencilla con botones e indicaciones para cargar PDFs, definir áreas de extracción y generar plantillas.
-- Extracción de texto y OCR:
-Utiliza PyMuPDF para extraer texto de PDFs nativos y Tesseract OCR para PDFs escaneados.
-- Exportación a Excel: 
-Los datos extraídos se organizan y se pueden exportar en formato Excel.
-- Autónoma: 
-El ejecutable es independiente, por lo que no es necesario instalar Python en la máquina del usuario.
+<p align="center"><b>Español</b> · <a href="README.en.md">English</a></p>
 
-Requisitos para el Usuario Final
-Sistema Operativo: Windows (la versión empaquetada se ha probado en Windows 10).
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/Licencia-MIT-60a5fa?style=for-the-badge&labelColor=0b1120" alt="Licencia MIT"/></a>
+  <img src="https://img.shields.io/badge/Python-Tkinter-60a5fa?style=for-the-badge&logo=python&logoColor=white&labelColor=0b1120" alt="Python y Tkinter"/>
+  <img src="https://img.shields.io/badge/OCR-Tesseract-60a5fa?style=for-the-badge&labelColor=0b1120" alt="Tesseract OCR"/>
+  <img src="https://img.shields.io/badge/Windows-.exe-60a5fa?style=for-the-badge&logo=windows&logoColor=white&labelColor=0b1120" alt="Ejecutable para Windows"/>
+</p>
 
-- Tesseract OCR:
-Para que la aplicación funcione correctamente, se requiere tener instalada una versión compatible de Tesseract OCR.
+Aplicación de escritorio para **extraer datos y tablas de facturas en PDF** y llevarlas a Excel. Se marcan una vez sobre una factura de ejemplo las zonas que interesan (número, fecha, importe, tabla de líneas), se guardan como **plantilla** y esa plantilla se aplica a uno o a muchos PDF del mismo proveedor.
 
-- Instalación recomendada: 
-Descarga e instala Tesseract OCR desde el enlace anterior. La ruta por defecto es:
+## En síntesis
 
-C:\Program Files\Tesseract-OCR\tesseract.exe
+| | |
+|---|---|
+| **Entrada** | Facturas en PDF, nativas o escaneadas |
+| **Lectura** | PyMuPDF para el texto de los PDF nativos; Tesseract OCR para los escaneados |
+| **Plantillas** | Zonas de campos y tablas dibujadas con el ratón y guardadas en JSON |
+| **Salida** | Excel con los campos y las tablas de cada documento |
+| **Distribución** | Ejecutable de Windows creado con PyInstaller (`dist/app.exe`), sin instalar Python |
 
-Si Tesseract no se encuentra en la ruta predeterminada, al ejecutar la aplicación se te solicitará seleccionar manualmente el ejecutable de Tesseract.
+## Cómo se usa
 
-- Archivos de Entrenamiento (Language Data):
-La instalación de Tesseract incluye, por defecto, los archivos de entrenamiento para el idioma inglés.
+1. **Cargar PDF:** abre una factura de ejemplo.
+2. **Definir área:** haz clic y arrastra sobre el PDF para marcar cada zona de extracción.
+3. **Agregar campo o tabla:** ponle nombre a la zona y ajusta su configuración.
+4. **Guardar plantilla:** se guarda en JSON para reutilizarla.
+5. **Procesar documentos:** elige la plantilla y uno o varios PDF; los datos salen a Excel.
 
-Si deseas extraer texto en otros idiomas, descarga los archivos .traineddata correspondientes (por ejemplo, para español, etc.) desde el repositorio oficial de tessdata y colócalos en la carpeta tessdata que se encuentra junto a tesseract.exe.
+## Instalación
 
-## Instalación y Uso
+**Con el ejecutable (Windows):** descarga `dist/app.exe` y ábrelo con doble clic. Necesita Tesseract OCR instalado (por defecto en `C:\Program Files\Tesseract-OCR\tesseract.exe`); si está en otra ruta, la aplicación te pide el ejecutable o puedes indicarlo con la variable de entorno `TESSERACT_PATH`.
 
+**Desde el código:**
 
-- Instalación de Tesseract OCR
+```bash
+python -m venv venv
+venv\Scripts\activate            # Linux/macOS: source venv/bin/activate
+pip install -r requirements.txt
+python app.py
+```
 
-Si aún no tienes instalado Tesseract OCR, descárgalo e instálalo desde este enlace.
-Durante la primera ejecución, la aplicación intentará localizar Tesseract automáticamente. Si no se encuentra en la ruta predeterminada, se te solicitará que selecciones el ejecutable manualmente.
-Ejecuta la Aplicación
+Para el OCR en otros idiomas, descarga los archivos `.traineddata` correspondientes (por ejemplo `spa.traineddata`) y colócalos en la carpeta `tessdata` de Tesseract.
 
-- Descarga e Instala la Aplicación
+## Estructura
 
-Descarga el archivo ejecutable ExtractorDeFacturas.exe (ubicado en la carpeta dist generada con PyInstaller) junto con cualquier otro recurso necesario (por ejemplo, la carpeta assets, si no fue empaquetada dentro del ejecutable).
+```
+app.py                 punto de entrada (Tkinter)
+gui/main_window.py     interfaz: carga del PDF, selección de zonas y plantillas
+processing/            lectura del PDF, OCR y extracción de campos y tablas
+templates/manager.py   guardado y carga de plantillas JSON
+app.spec               configuración de PyInstaller
+dist/app.exe           ejecutable de Windows
+```
 
-Haz doble clic en ExtractorDeFacturas.exe.
-La aplicación se abrirá y podrás cargar un PDF, definir áreas para extraer datos, generar un template JSON y, finalmente, procesar documentos para exportar los datos a Excel.
-Guía de Uso Interna
+## Licencia
 
-
-**Cargar PDF:** Selecciona un archivo PDF que contenga la factura.
-**Definir Área:** Haz clic y arrastra sobre el PDF para definir un área de extracción.
-**Agregar Campo/Tabla:** Ingresa el nombre del campo o tabla y, si es necesario, ajusta la configuración.
-**Guardar Template:** Guarda la plantilla en formato JSON para reutilizarla.
-**Procesar Documentos:** Selecciona la plantilla y uno o más PDFs para extraer los datos y exportarlos a Excel.
-
-## Notas Adicionales
-- Entorno Autónomo:
-Este ejecutable se ha creado usando PyInstaller y es completamente independiente, por lo que no es necesario que tengas Python instalado en tu sistema.
-
-- Soporte de Idiomas:
-Si necesitas agregar nuevos idiomas para la extracción de texto mediante OCR, descarga los archivos .traineddata correspondientes y colócalos en la carpeta tessdata de tu instalación de Tesseract OCR.
-
-- Actualizaciones:
-Consulta la documentación de Tesseract OCR para más detalles sobre configuración, actualizaciones y soporte de idiomas.
-
-- Preguntas y Soporte
-Si encuentras algún problema o tienes alguna pregunta, por favor contacta a [giamportone1@gmail.com] o consulta la documentación incluida en este paquete.
-
-Desarrollado por Ariel Lujan Giamportone. 
-linkedin: https://www.linkedin.com/in/agiamportone/
-Github: https://github.com/arielgiamportone
+MIT. Desarrollado por Ariel Luján Giamportone · [LinkedIn](https://www.linkedin.com/in/agiamportone/) · [portfolio](https://arielgiamportone.github.io/). Para dudas o errores, abre un issue en este repositorio.
