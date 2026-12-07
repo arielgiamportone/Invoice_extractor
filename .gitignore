@@ -1,0 +1,6 @@
+# Entorno virtual y artefactos de PyInstaller (se regeneran)
+venv/
+.venv/
+build/
+__pycache__/
+*.pyc
